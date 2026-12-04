@@ -16,7 +16,11 @@ from datetime import datetime, timedelta
 import logging
 
 from homeassistant.components.recorder import get_instance
-from homeassistant.components.recorder.models import StatisticData, StatisticMetaData
+from homeassistant.components.recorder.models import (
+    StatisticData,
+    StatisticMeanType,
+    StatisticMetaData,
+)
 from homeassistant.components.recorder.statistics import (
     async_import_statistics,
     statistics_during_period,
@@ -105,11 +109,14 @@ def _import(
     next compile writes a step the size of the entire backfill.
     """
     metadata = StatisticMetaData(
-        has_mean=False,
+        mean_type=StatisticMeanType.NONE,
         has_sum=True,
         name=None,
         source="recorder",
         statistic_id=statistic_id,
+        unit_class=(
+            "energy" if unit == UnitOfEnergy.KILO_WATT_HOUR else None
+        ),
         unit_of_measurement=unit,
     )
     # Rounded to the cent, like the live sensors publish: the dashboard totals the
