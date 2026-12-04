@@ -17,7 +17,7 @@ import logging
 
 from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.models import (
-    StatisticData, 
+    StatisticData,
     StatisticMeanType,
     StatisticMetaData,
 )
